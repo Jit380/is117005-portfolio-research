@@ -5,12 +5,18 @@ async function review() {
   const browser = await chromium.launch({channel:'chrome', headless:true});
   try {
     const page = await browser.newPage();
+    await page.goto(new URL('../', base).href);
+    const nameColor = await page.locator('.VPHero .name').evaluate(el => getComputedStyle(el).getPropertyValue('--vp-home-hero-name-color').trim());
+    assert.ok(['#692bb2', '#d2acff'].includes(nameColor), nameColor);
     for (const width of [320, 375, 1280]) {
       await page.setViewportSize({width,height:850});
       for (const path of ['index.html','eko.html','group.html','hero-guide.html','contact.html']) {
         const response = await page.goto(base + path);
         assert.equal(response.status(), 200);
         assert.equal(await page.locator('main h1').count(), 1);
+        const headingColor = await page.locator('main h1').evaluate(el => getComputedStyle(el).color);
+        assert.equal(headingColor, 'rgb(105, 43, 178)');
+        if (path === 'index.html') assert.match(await page.locator('figcaption').innerText(), /for all you carry/i);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').innerText(), 'Skip to content');
