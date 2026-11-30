@@ -45,8 +45,20 @@ The [assigned React documentary](https://www.youtube.com/watch?v=8pDqJVdNa44) tr
 ## Verification before portfolio release
 
 - **Keyboard and phone:** Run stories 1–5 on a phone and at 320 and 375 CSS pixels. Check for clipped links or horizontal scrolling, logical focus order and visible focus in both directions. Record device, failing step and commit. Repeat the same step after a fix.
-- **Privacy:** Keep career reflection in Canvas. Before publishing a résumé, review its text and PDF metadata, remove home address, student ID and private contact details, and test the approved public link signed out. Use voluntary task notes without names. The plan calls for no visitor tracking.
+- **Privacy:** Keep career reflection in Canvas. Before publishing a résumé, review its text and PDF metadata, remove home address, student ID and private contact details, and test the approved public link signed out. Use voluntary task notes without names.
 - **Performance:** Run mobile Lighthouse three times on the same deployed homepage, browser version and settings with a cold cache. Record the median Performance score and largest contentful paint with the commit. Proposed targets are 90/100 and 2.5 seconds respectively. If either misses, inspect the largest element and asset sizes, optimize, then repeat. These are future lab checks. [Lighthouse scoring](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring)
+
+## Plan revision after instructor clarification
+
+**Profile alignment.** Use the same name and target line on the website, GitHub profile README and LinkedIn headline: “Seeking a Forward Deployed Engineer / Applied AI Engineer internship.” On the website, lead with EKO’s source checks and the group's merged PR. Pin those repositories on GitHub and feature the case studies on LinkedIn. Before release, a reviewer should be able to follow all three profiles signed out and identify the same role and one verifiable contribution. The learner still needs to supply their public LinkedIn URL.
+
+**Accessibility check.** Alongside the phone and keyboard checks, use VoiceOver or NVDA to navigate headings and distinguish both evidence links by their accessible names. At 200% zoom, confirm all actions remain reachable and labels stay readable.
+
+**Google Analytics 4 usage plan.** Count activations of the code-evidence link in each case study with one event, `open_project_evidence`, and a fixed project label (eko or group). Compare counts to see which evidence readers open. A click alone cannot establish that they understood the contribution. In a future build, create a GA4 web stream and verify one deliberate action produces one event in DebugView. Find aggregate counts by event name in GA4’s Events report. [DebugView instructions](https://support.google.com/analytics/answer/7201382)
+
+**Privacy check before enabling analytics.** Explain the purpose and provider in a short notice and offer an optional analytics choice. Load the Google tag only after opt-in. Test that declining sends no Google Analytics requests, withdrawing stops future collection, and the main task works either way. Use fixed labels and clean URLs. Exclude names, email, form text and order references. Check cookie-consent obligations for the audience before release. [Google’s personal data guidance](https://support.google.com/analytics/answer/6366371) · [EU cookie guidance](https://europa.eu/youreurope/business/growing/digitalising/online-privacy/index_en.htm)
+
+**Document review.** This revision responds to instructor guidance. Jit and the partner should each read one story and its pass condition. Record the partner’s explanation, then link the resulting edit or explain why the wording stays. Ask the partner to retry in [review issue #4](https://github.com/Jit380/is117005-portfolio-research/issues/4). Partner feedback on this revision is pending.
 
 ## AI decision log
 
