@@ -35,7 +35,7 @@ The November 12 [FDE internship comparison](https://jit380.github.io/fde-role-re
 | 1. Identify the internship target so I know whether to keep reading. | From the homepage on a phone, name the role family and one relevant skill in 15 seconds unaided. |
 | 2. Trace an EKO decision so I can assess AI quality control. | Within 60 seconds, open an original competitor source, find the resulting size guidance and distinguish a passed engineering check from the pending user test. |
 | 3. Separate Jit's group work from teammates' work. | From the homepage at 375 px, reach Jit's merged group PR in at most two link activations and correctly name one contribution. |
-| 4. Inspect credentials before shortlisting. | Open the public résumé, [verified GitHub profile](https://github.com/Jit380) and learner-confirmed LinkedIn in one activation each. Check identity and access signed out. Public résumé and LinkedIn destinations await confirmation. |
+| 4. Inspect credentials before shortlisting. | Open the [public résumé](./resume), [GitHub profile](https://github.com/Jit380) and [learner-confirmed LinkedIn profile](https://www.linkedin.com/in/jit-patel-165543437/) in one activation each. Check identity and access signed out. |
 | 5. Inspect code without a mouse. | Starting at the address bar, use Tab, Shift+Tab and Enter to reach the T-shirt, group and portfolio repositories. Every link shows focus, opens its named destination and allows return without a trap. |
 
 ## React idea applied to EKO
@@ -50,7 +50,7 @@ The [assigned React documentary](https://www.youtube.com/watch?v=8pDqJVdNa44) tr
 
 ## Plan revision after instructor clarification
 
-**Profile alignment.** Use the same name and target line on the website, GitHub profile README and LinkedIn headline: “Seeking a Forward Deployed Engineer / Applied AI Engineer internship.” On the website, lead with EKO’s source checks and the group's merged PR. Pin those repositories on GitHub and feature the case studies on LinkedIn. Before release, a reviewer should be able to follow all three profiles signed out and identify the same role and one verifiable contribution. The learner still needs to supply their public LinkedIn URL.
+**Profile alignment.** Use the same name and target line on the website, GitHub profile README and LinkedIn headline: “Seeking a Forward Deployed Engineer / Applied AI Engineer internship.” On the website, lead with EKO’s source checks and the group's merged PR. Pin those repositories on GitHub and feature the case studies on LinkedIn. Before release, a reviewer should be able to follow all three profiles signed out and identify the same role and one verifiable contribution.
 
 **Accessibility check.** Alongside the phone and keyboard checks, use VoiceOver or NVDA to navigate headings and distinguish both evidence links by their accessible names. At 200% zoom, confirm all actions remain reachable and labels stay readable.
 
