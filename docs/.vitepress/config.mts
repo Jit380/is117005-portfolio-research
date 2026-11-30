@@ -9,6 +9,7 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'AI Career Atlas',
     nav: [
+      { text: 'Portfolio Plan', link: '/plan' },
       { text: 'Research', link: '/research' },
       { text: 'Career map', link: '/careers' },
       { text: 'NY / NJ jobs', link: '/jobs' },
