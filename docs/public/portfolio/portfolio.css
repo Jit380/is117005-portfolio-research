@@ -2,3 +2,46 @@
 figure img{aspect-ratio:4/4.4;object-fit:cover}figcaption{background:var(--paper);padding:.1rem .6rem;border-radius:.15rem}
 
 h1, h2, h3 { color: var(--accent); }
+
+.eko-plate {
+  background: #e6d8f5;
+  border: 1px solid #c6aadc;
+  border-radius: .6rem;
+}
+.eko-plate .lotus-art {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.eko-plate figcaption {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  padding: 1rem 1.25rem;
+  background: #e6d8f5;
+  color: #4c2463;
+  border-top: .25rem solid #8d55b4;
+}
+.eko-plate .eko-mark {
+  width: clamp(5.5rem, 11vw, 8.5rem);
+  aspect-ratio: 220 / 75;
+  height: auto;
+}
+.eko-plate figcaption span {
+  font: italic 1.15rem Georgia, serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.eko-product {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+.eko-product img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+@media (max-width: 660px) {
+  .eko-product { grid-template-columns: 1fr; gap: 1.25rem; }
+  .eko-product img { width: min(100%, 14rem); }
+}

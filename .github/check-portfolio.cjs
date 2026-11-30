@@ -14,6 +14,12 @@ async function review() {
         const response = await page.goto(base + path);
         assert.equal(response.status(), 200);
         assert.equal(await page.locator('main h1').count(), 1);
+        if (path === 'index.html' || path === 'eko.html') {
+          const images = page.locator('.eko-plate img');
+          assert.equal(await images.count(), 2);
+          await images.evaluateAll(elements => Promise.all(elements.map(image => image.decode())));
+          assert.ok(await images.evaluateAll(elements => elements.every(image => image.naturalWidth > 0 && image.clientWidth > 0)));
+        }
         const headingColor = await page.locator('main h1').evaluate(el => getComputedStyle(el).color);
         assert.equal(headingColor, 'rgb(105, 43, 178)');
         if (path === 'index.html') assert.match(await page.locator('figcaption').innerText(), /for all you carry/i);
