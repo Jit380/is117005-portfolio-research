@@ -7,7 +7,7 @@ async function review() {
     const page = await browser.newPage();
     await page.goto(new URL('../', base).href);
     const nameColor = await page.locator('.VPHero .name').evaluate(el => getComputedStyle(el).getPropertyValue('--vp-home-hero-name-color').trim());
-    assert.ok(['#692bb2', '#d2acff'].includes(nameColor), nameColor);
+    assert.ok(['#086b62', '#65dbbf'].includes(nameColor), nameColor);
     for (const width of [320, 375, 1280]) {
       await page.setViewportSize({width,height:850});
       for (const path of ['index.html','eko.html','group.html','hero-guide.html','contact.html']) {

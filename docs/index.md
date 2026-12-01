@@ -5,16 +5,16 @@ hero:
   text: New work. Real roles. Your next move.
   tagline: An IS 117005 research portfolio exploring emerging AI job titles, what people actually do, and opportunities across New York and New Jersey.
   actions:
-    - theme: alt
-      text: Visit Jit’s portfolio
-      link: https://jit380.github.io/is117005-portfolio-research/portfolio/index.html
-      target: _self
     - theme: brand
       text: Explore the career map
       link: /careers
     - theme: alt
       text: View NY / NJ research
       link: /jobs
+    - theme: alt
+      text: Jit Patel’s personal website
+      link: https://jit380.github.io/is117005-portfolio-research/portfolio/index.html
+      target: _self
 features:
   - title: Follow the evidence
     details: Separate government employment projections from emerging titles and individual job advertisements.
