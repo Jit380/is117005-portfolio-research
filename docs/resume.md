@@ -83,6 +83,8 @@ Babysitter
 
 ## Projects
 
+- [EKO storefront case study](https://jit380.github.io/is117005-portfolio-research/portfolio/eko.html) · Checked retailer sizing evidence and connected it to fit guidance in a branded T-shirt storefront.
+- [AutoClarity group case study](https://jit380.github.io/is117005-portfolio-research/portfolio/autoclarity.html) · Chose the direction for a tool that helps drivers understand repairs, compare costs and find nearby shops.
 
 Brand Archetypes & Design Website | Team Lead | Git, GitHub, Markdown, VS Code
 

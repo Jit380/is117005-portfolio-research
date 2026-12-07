@@ -4,7 +4,7 @@ A VitePress research site exploring emerging AI careers, job descriptions, and r
 
 **GitHub Pages:** [AI Career Atlas](https://Jit380.github.io/is117005-portfolio-research/)
 
-The URL above is the intended deployment address. Publication is complete only after the GitHub Pages deployment succeeds.
+**Career portfolio:** [Jit Patel](https://jit380.github.io/is117005-portfolio-research/portfolio/) features [EKO](https://jit380.github.io/is117005-portfolio-research/portfolio/eko.html) and [AutoClarity](https://jit380.github.io/is117005-portfolio-research/portfolio/autoclarity.html). See the [Portfolio Plan](https://jit380.github.io/is117005-portfolio-research/plan.html) for decisions, evidence and peer retests.
 
 ## Research scope
 
