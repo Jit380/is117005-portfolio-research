@@ -6,19 +6,14 @@ const projectLinks = {
     'https://jit380.github.io/is117-brand-studio/',
     'https://github.com/Jit380/is117-brand-studio',
     'eko.html',
-    'https://jit380.github.io/white-shirt-research/',
-    'https://jit380.github.io/white-shirt-research/improve.html',
   ],
   autoclarity: [
     'https://jit380.github.io/autoclarity/',
     'https://github.com/Jit380/autoclarity',
     'autoclarity.html',
-    'https://jit380.github.io/autoclarity-research/',
-    'https://jit380.github.io/autoclarity-research/improve.html',
-    'autoclarity.html#collaboration',
   ],
 };
-const imageCounts = { 'index.html': 4, 'eko.html': 4, 'autoclarity.html': 2 };
+const imageCounts = { 'index.html': 3, 'eko.html': 3, 'autoclarity.html': 2 };
 async function review() {
   const browser = await chromium.launch({
     headless: true,
@@ -54,14 +49,15 @@ async function review() {
         assert.equal(await page.locator('header').getByRole('link', { name: 'LinkedIn profile' }).count(), 1);
         assert.equal(await page.locator('footer').getByRole('link', { name: 'Back to top' }).getAttribute('href'), '#top');
         if (path === 'index.html') {
-          assert.match(await page.locator('.role-line').innerText(), /Forward Deployed Engineering and Applied AI Engineering/);
+          assert.match(await page.locator('.hero-copy').innerText(), /Forward Deployed Engineering and Applied AI Engineering/);
+          assert.equal(await page.getByRole('region', { name: 'Technical skills' }).getByRole('link').count(), 4);
           const contact = page.getByRole('region', { name: 'Get in touch with me.' });
           assert.equal(await contact.getByRole('link', { name: 'Request my résumé' }).getAttribute('href'),
             'https://github.com/Jit380/is117005-portfolio-research/issues/new?template=resume.md');
           assert.match(await contact.locator('#contact-privacy').innerText(), /public and require sign-in/);
           assert.equal(await contact.locator(':scope > h2').evaluate(heading =>
             heading.getBoundingClientRect().right > heading.nextElementSibling.getBoundingClientRect().left), width <= 760);
-          assert.deepEqual(await page.locator('#work .feature-links').evaluateAll(groups =>
+          assert.deepEqual(await page.locator('#work .project-actions').evaluateAll(groups =>
             groups.map(group => [...group.querySelectorAll('a')].map(link => link.getAttribute('href')))),
           Object.values(projectLinks));
           assert.equal(await page.locator('footer a[href="group.html"]').count(), 1);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jit Patel’s portfolio for Forward Deployed Engineer and Applied AI Engineer internships, with project demos, source code and verification.">
   <title>Jit Patel · Engineering portfolio</title>
-  <link rel="stylesheet" href="portfolio.css?v=contact-footer">
+  <link rel="stylesheet" href="portfolio.css?v=visual-polish">
   <script src="portfolio.js" defer></script>
 </head>
 <body>
@@ -23,96 +23,101 @@
     </a>
   </nav>
 </header>
-<main id="main" tabindex="-1">
-  <div class="intro home-intro">
-    <div>
+<main id="main" class="portfolio-home" tabindex="-1">
+  <div class="portfolio-hero">
+    <div class="hero-copy">
       <p class="kicker">NJIT · Business &amp; Information Systems</p>
       <h1>Hi, I’m Jit Patel.</h1>
-      <p class="role-line">Seeking internships in Forward Deployed Engineering and Applied AI Engineering</p>
-      <p>I like figuring out what information people are missing when they have to make a decision, then building something they can try. I use AI to explore options and check the work against original sources and actual behavior.</p>
-      <div class="links"><a href="#work">See my work</a></div>
+      <p class="hero-statement">I build tools that help people make clearer decisions.</p>
+      <p>I’m seeking internships in Forward Deployed Engineering and Applied AI Engineering.</p>
+      <div class="project-actions">
+        <a class="portfolio-button" href="#work">See my work <span aria-hidden="true">↓</span></a>
+        <a class="portfolio-button button-outline" href="#contact">Get in touch</a>
+      </div>
     </div>
-    <figure class="project-plate portrait">
-      <img class="plate-art" src="eko-lotus.webp" width="840" height="560" alt="" fetchpriority="high">
-      <figcaption><span>Professional portrait placeholder</span></figcaption>
+    <figure class="portrait-space">
+      <img src="eko-lotus.webp" alt="" width="840" height="560">
+      <figcaption>Professional portrait pending</figcaption>
     </figure>
   </div>
 
-  <section id="work" aria-labelledby="work-title">
+  <section id="skills" class="skills-summary" aria-labelledby="skills-title">
+    <h2 id="skills-title">Technical skills</h2>
+    <ul>
+      <li><a href="https://github.com/Jit380/is117-brand-studio/pull/6/files">HTML, CSS &amp; JavaScript</a></li>
+      <li><a href="https://github.com/Jit380/autoclarity/blob/main/js/local-comparison.js">Browser storage &amp; data validation</a></li>
+      <li><a href="https://github.com/Jit380/autoclarity/pull/10">Responsive UI &amp; browser testing</a></li>
+      <li><a href="eko.html#ai-review">AI output evaluation</a></li>
+    </ul>
+  </section>
+
+  <section id="work" class="portfolio-work" aria-labelledby="work-title">
     <h2 id="work-title">Featured work</h2>
-    <article class="feature">
-      <figure class="project-plate">
-        <img class="plate-art product-art" src="eko.webp" width="720" height="960" alt="EKO’s white concept T-shirt" loading="lazy">
-        <figcaption><img class="eko-mark" src="eko-wordmark.svg" width="220" height="75" alt="EKO"><span>For all you carry</span></figcaption>
+    <article class="showcase">
+      <figure class="project-capture">
+        <img src="eko-live.webp" width="1280" height="860" alt="EKO’s live storefront showing a white shirt and editorial panels about the brand" loading="lazy">
       </figure>
-      <div>
+      <div class="showcase-copy">
+        <p class="kicker">E-commerce storefront</p>
         <h3><a href="eko.html">EKO</a></h3>
-        <p>A story-first T-shirt storefront with a simulated checkout and clear sizing guidance for a shirt without measured dimensions.</p>
-        <p><strong>My contribution</strong> · I chose the student audience and quiet-strength brand message, then used retailer evidence to decide what we could responsibly say about fit.</p>
-        <p class="skills-line">Customer research · Brand strategy · Ethical persuasion · E-commerce</p>
-        <div class="links feature-links">
-          <a class="primary-link" href="https://jit380.github.io/is117-brand-studio/">Live EKO demo</a>
-          <a href="https://github.com/Jit380/is117-brand-studio">EKO code</a>
-          <a href="eko.html">EKO case study</a>
-          <a href="https://jit380.github.io/white-shirt-research/">EKO research</a>
-          <a href="https://jit380.github.io/white-shirt-research/improve.html">Checkout verification</a>
+        <p>Online shoppers need clear sizing guidance when a garment has no published measurements.</p>
+        <p><strong>My contribution</strong> · I researched competitor sizing, designed the fit guidance and built the simulated checkout.</p>
+        <ul class="project-skills" aria-label="EKO skills">
+          <li>JavaScript</li><li>Responsive CSS</li><li>Cart validation</li>
+        </ul>
+        <div class="project-actions">
+          <a class="portfolio-button" href="https://jit380.github.io/is117-brand-studio/" aria-label="Live Demo: EKO">Live Demo</a>
+          <a class="portfolio-button button-outline" href="https://github.com/Jit380/is117-brand-studio" aria-label="View Code: EKO">View Code</a>
+          <a class="case-link" href="eko.html">EKO case study <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </article>
-    <article class="feature">
-      <figure class="project-plate">
-        <img class="plate-art" src="autoclarity-vehicle.webp" width="1600" height="1067" alt="Graphite fastback from the AutoClarity vehicle explorer" loading="lazy">
-        <figcaption><span>AutoClarity · Group project</span></figcaption>
-      </figure>
-      <div>
+    <article class="showcase showcase-reverse">
+      <div class="showcase-copy">
+        <p class="kicker">Group business project</p>
         <h3><a href="autoclarity.html">AutoClarity</a></h3>
-        <p>Drivers can explore what a repair does, compare a quote with published price ranges and use a ZIP code to find shops for a second quote.</p>
-        <p><strong>My contribution</strong> · I chose the project direction and redirected AI-assisted work from organizing receipts toward helping drivers understand and compare repairs before paying.</p>
-        <p class="skills-line">Requirements analysis · AI-assisted development · Source validation · Usability</p>
-        <div class="links feature-links">
-          <a class="primary-link" href="https://jit380.github.io/autoclarity/">Live AutoClarity demo</a>
-          <a href="https://github.com/Jit380/autoclarity">AutoClarity code</a>
-          <a href="autoclarity.html">AutoClarity case study</a>
-          <a href="https://jit380.github.io/autoclarity-research/">AutoClarity research</a>
-          <a href="https://jit380.github.io/autoclarity-research/improve.html">Improve &amp; verification</a>
-          <a href="autoclarity.html#collaboration">Team evidence</a>
+        <p>Drivers need to understand what a shop is proposing before they can compare quotes or approve a repair.</p>
+        <p><strong>My contribution</strong> · I chose the project direction and implemented saved-quote comparison and ZIP-based shop discovery.</p>
+        <ul class="project-skills" aria-label="AutoClarity skills">
+          <li>JavaScript modules</li><li>Local storage</li><li>Browser testing</li>
+        </ul>
+        <div class="project-actions">
+          <a class="portfolio-button" href="https://jit380.github.io/autoclarity/" aria-label="Live Demo: AutoClarity">Live Demo</a>
+          <a class="portfolio-button button-outline" href="https://github.com/Jit380/autoclarity" aria-label="View Code: AutoClarity">View Code</a>
+          <a class="case-link" href="autoclarity.html">AutoClarity case study <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+      <figure class="project-capture">
+        <img src="autoclarity-live.webp" width="1280" height="860" alt="Live AutoClarity vehicle explorer with a labeled car diagram and repair system controls" loading="lazy">
+      </figure>
     </article>
   </section>
 
-  <section id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About me</h2>
-    <p>I like a challenge, especially when somebody thinks it’s a little out of my reach. I’m also the person who likes getting a laugh out of the group and making sure somebody new feels part of the conversation.</p>
-    <p>I study business and information systems at NJIT. At CVS, helping customers with product questions made me pay attention to the gap between what someone asks for and what they need to make a decision.</p>
-
-    <article class="leadership">
-      <div class="court-illustration" aria-hidden="true"><span></span></div>
-      <div>
-        <h3>What coaching taught me</h3>
-        <p>I played volleyball in Passaic and earned second-team all-league in 2025 and first-team all-league and all-county in 2026. That summer, I coached in the Passaic Volleyball Summer League.</p>
-        <p>I planned practices, led team meetings and helped players work through techniques one step at a time. Coaching taught me to listen when an explanation wasn’t landing, try another cue and take responsibility for how the whole team practiced together.</p>
-        <a href="../resume.html#awards-honors">Volleyball honors on my résumé</a>
-      </div>
-    </article>
+  <section id="career" class="career-summary" aria-labelledby="career-title">
+    <h2 id="career-title">Career research</h2>
+    <div>
+      <p>I explored how Forward Deployed Engineers turn customer needs into software and how Applied AI teams evaluate the systems they build.</p>
+      <a href="https://jit380.github.io/fde-role-research/">Read my career research <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
-  <section id="skills" aria-labelledby="skills-title">
-    <h2 id="skills-title">Skills you can verify</h2>
-    <dl class="evidence-list">
-      <div><dt>Customer discovery &amp; requirements</dt><dd>Compared retailer sizing guidance and defined what a driver needs before approving a repair. <a href="https://jit380.github.io/white-shirt-research/project.html">EKO research decisions</a> · <a href="https://jit380.github.io/autoclarity-research/plan.html">AutoClarity Plan</a></dd></div>
-      <div><dt>Software implementation</dt><dd>Inspect the JavaScript checkout and the shared ZIP discovery used across two pages. <a href="https://github.com/Jit380/is117-brand-studio/pull/6/files">Checkout changes</a> · <a href="https://github.com/Jit380/autoclarity/blob/main/js/local-comparison.js">Local comparison source</a></dd></div>
-      <div><dt>AI-assisted development &amp; quality control</dt><dd>Checked AI-assisted research against retailer pages and used original repair guidance to check suggested prompts. <a href="eko.html#ai-review">EKO source checks</a> · <a href="https://jit380.github.io/autoclarity-research/build.html#contributions-and-ai-quality-control">AutoClarity AI decisions</a></dd></div>
-      <div><dt>Testing, responsive &amp; accessible design</dt><dd>Follow the recorded keyboard walkthrough, mobile feedback and browser regression checks. <a href="https://github.com/Jit380/is117-brand-studio/issues/10">EKO peer walkthrough</a> · <a href="https://github.com/Jit380/autoclarity/pull/10">Dashboard PR and checks</a></dd></div>
-      <div><dt>GitHub collaboration</dt><dd>A classmate asked for clearer connections between skills and projects. Follow her feedback to the resulting revision. <a href="https://github.com/Jit380/is117005-portfolio-research/issues/2">Peer feedback</a> · <a href="https://github.com/Jit380/is117005-portfolio-research/commit/3da3e1b22273df4a18be666e271ccf7e1ad1d956">Portfolio revision</a></dd></div>
-    </dl>
-  </section>
-
-  <section id="career" aria-labelledby="career-title">
-    <h2 id="career-title">Where I’m headed</h2>
-    <p>Forward Deployed Engineering appeals to me because I like working with people to turn an unclear request into software they can use. Applied AI Engineering interests me because I want to build on the part of these projects I enjoyed most: testing where AI helps and checking when its answers need better evidence.</p>
-    <p>My career research helped me connect those interests to customer workflow discovery, implementation and evaluation.</p>
-    <a href="https://jit380.github.io/fde-role-research/">Read my career research</a>
+  <section id="about" class="personal-section" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">About me</h2>
+      <p>I study Business &amp; Information Systems at NJIT. At CVS, helping customers with product questions taught me to listen for the decision behind the question. That’s what I enjoy most about building software with people.</p>
+      <p>I like a challenge, and I like making sure the newest person in the room gets a chance to speak.</p>
+      <p><a href="https://github.com/Jit380/is117005-portfolio-research/issues/2">Portfolio peer feedback</a> · <a href="https://github.com/Jit380/is117005-portfolio-research/commit/3da3e1b22273df4a18be666e271ccf7e1ad1d956">Revision</a></p>
+    </div>
+    <div class="coaching-story">
+      <h3>What coaching taught me</h3>
+      <p>I coached the Passaic Volleyball Summer League in 2026. I planned practices and led team meetings. If a cue didn’t land, I tried a different way to show the technique and watched what changed.</p>
+      <ul>
+        <li><strong>2025</strong> · Second-team all-league</li>
+        <li><strong>2026</strong> · First-team all-league and all-county</li>
+      </ul>
+      <a href="../resume.html#awards-honors">Volleyball honors on my résumé</a>
+      <p class="photo-status">Volleyball photograph pending.</p>
+    </div>
   </section>
 
   <section id="contact" class="home-contact" aria-labelledby="home-contact-title">
