@@ -1,6 +1,6 @@
 # Portfolio Plan
 
-**Jit Patel · November 29, 2026 · Project lineup revised December 7, 2026.** Target: Forward Deployed Engineer / Applied AI Engineer intern. The first reader is an engineering hiring manager screening for a technical interview. Within one minute, they should be able to name a user problem, explain Jit's contribution and inspect the evidence behind one decision.
+**Jit Patel · November 29, 2026 · Project lineup revised December 7, 2026. Professional overview revised December 8, 2026.** Target: Forward Deployed Engineer / Applied AI Engineer intern. The first reader is an engineering hiring manager screening for a technical interview. Within one minute, they should be able to name a user problem, explain Jit's contribution and inspect the evidence behind one decision.
 
 ## Why these stories belong
 
@@ -17,7 +17,7 @@ The November 12 [FDE internship comparison](https://jit380.github.io/fde-role-re
 
 | Layout considered | What the hiring manager sees | Trade-off |
 | --- | --- | --- |
-| Two case studies first | Role line, EKO and AutoClarity summaries, then contribution and evidence links for each. Résumé and profiles are available from About. | Puts ownership one click from the landing page. Keep each summary to two sentences so it scans on a phone. |
+| Two case studies first | Role line, EKO and AutoClarity summaries, then contribution and evidence links for each. Résumé and profile links are visible in the header. | Puts ownership one click from the landing page. Keep each summary to two sentences so it scans on a phone. |
 | Résumé timeline first | Education and experience in date order, with projects beneath each entry. | Familiar chronology, but readers have to search entries for code and test evidence. |
 
 **Approved design:** two short case studies with direct evidence links. Use a single column on phones, clear headings, restrained typography and descriptive links. The intended impression is an engineer who can explain what changed and how they checked it.
@@ -27,6 +27,18 @@ The November 12 [FDE internship comparison](https://jit380.github.io/fde-role-re
 | HTML/CSS/JS **(approved)** | Two stories, ordinary links and a résumé need little changing state. Semantic HTML supplies navigation, CSS handles reflow and JavaScript can stay optional. EKO already demonstrates this stack. |
 | [React](https://react.dev/learn/thinking-in-react) | Components could share card structure and coordinate an interactive project filter. Two stories give that filter little value relative to the build and maintenance cost. |
 | [Vue](https://vuejs.org/guide/introduction.html) | Templates and reactive state suit a growing, filterable project collection. Existing VitePress research gives the team familiarity, but this portfolio needs only two evidence paths. |
+
+## Professional overview
+
+The [portfolio homepage](./portfolio/) puts the role and two featured projects first. Each project links to its demonstration, implementation repository, case study, research and verification. About and the coaching panel connect work at CVS and in Passaic volleyball to how Jit explains technical decisions. The skills section links to specific source files, issue records and pull requests. Career Atlas, the Team Guide archive and contact details sit in the footer. The layout takes inspiration from how Keith Williams uses descriptive headings and project summaries while keeping Jit’s purple typography and lotus artwork. [Keith Williams’s website](https://keithwilliams.org/)
+
+| Hosting option | Fit for the portfolio |
+| --- | --- |
+| [GitHub Pages with a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages) | A name-based domain such as `jitpatel.dev` would give the portfolio a shorter public address while retaining the existing build and code history. Availability and registration cost need confirmation. A verified domain can use HTTPS. |
+| [Cloudflare Pages Free](https://developers.cloudflare.com/pages/platform/limits/) | Supports a static site, custom domains and a free build allowance. A move would require a new deployment and checking the VitePress base path and existing links. |
+| [Netlify Free](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) | Includes custom domains with SSL and a monthly credit cap. A move would add a deployment account and require checking the same paths. |
+
+Keep the current GitHub Pages address until Jit approves a domain or hosting change. A custom domain on the existing host is the lowest-effort option if a shorter address becomes important.
 
 ## Five user stories and acceptance checks
 
@@ -81,3 +93,12 @@ The [assigned React documentary](https://www.youtube.com/watch?v=8pDqJVdNa44) tr
 [Classmate review and retest request](https://github.com/Jit380/is117005-portfolio-research/issues/4). Record actual steps, timing, confusion and the revision tested. Existing peer feedback applies to the research pages. Mayumi’s December 6 feedback also prompted direct EKO source links, consistent stylesheet versions and résumé project links. The previous group-role check was superseded by story 3 when AutoClarity became featured. A follow-up on the revised Plan and live portfolio remains open.
 
 The earlier [team guide case study](https://jit380.github.io/is117005-portfolio-research/portfolio/group.html) remains available as a project archive.
+
+
+## Presentation walkthrough · about three minutes
+
+1. **Home · 20 seconds.** “I'm Jit Patel. I study business and information systems at NJIT, and I'm looking for Forward Deployed Engineering or Applied AI Engineering internships. These two projects show how I go from a customer question to something people can actually try.”
+2. **EKO · 45 seconds.** Open the case study, point to the retailer research and show the live size selector. “I chose the student audience and the story-first approach. Checking what competitors actually published showed me that EKO couldn't promise a fit without garment measurements.” Pick a size, add the shirt and review the demo order. Point to the checkout PR and peer walkthrough.
+3. **AutoClarity · 60 seconds.** Start with the vehicle explorer, pick a repair and move to pricing. Show the published range and the ZIP discovery entry point. “I chose the project direction. When the AI-assisted version started to feel like a receipt organizer, I steered it back to what a driver needs before paying.” Open the Build record and dashboard PR. Explain how the original FTC guidance informed two questions and what the browser checks covered. Mention that independent customer testing remains open.
+4. **Leadership · 25 seconds.** Show the coaching panel. “When a player didn't get my explanation, I had to listen, try a different cue and see if it helped. I use the same approach when I explain a feature or test a change with someone.”
+5. **Close · 20 seconds.** Open the career research or evidence section. “I want to keep working at the point where customer needs, software and AI evaluation meet. You can open the demo, code and checks from either case study.”

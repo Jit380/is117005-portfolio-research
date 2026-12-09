@@ -1,6 +1,23 @@
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const base = process.env.PORTFOLIO_BASE_URL || 'https://jit380.github.io/is117005-portfolio-research/portfolio/';
+const projectLinks = {
+  eko: [
+    'https://jit380.github.io/is117-brand-studio/',
+    'https://github.com/Jit380/is117-brand-studio',
+    'eko.html',
+    'https://jit380.github.io/white-shirt-research/',
+    'https://jit380.github.io/white-shirt-research/improve.html',
+  ],
+  autoclarity: [
+    'https://jit380.github.io/autoclarity/',
+    'https://github.com/Jit380/autoclarity',
+    'autoclarity.html',
+    'https://jit380.github.io/autoclarity-research/',
+    'https://jit380.github.io/autoclarity-research/improve.html',
+  ],
+};
+const imageCounts = { 'index.html': 4, 'eko.html': 4, 'autoclarity.html': 2 };
 async function review() {
   const browser = await chromium.launch({
     headless: true,
@@ -17,14 +34,25 @@ async function review() {
         const response = await page.goto(base + path);
         assert.equal(response.status(), 200);
         assert.equal(await page.locator('main h1').count(), 1);
-        const images = page.locator('.project-plate img');
-        assert.equal(await images.count(), ['index.html', 'eko.html'].includes(path) ? 2 : 1);
-        await images.evaluateAll(elements => Promise.all(elements.map(image => image.decode())));
+        const images = page.locator('main img');
+        assert.equal(await images.count(), imageCounts[path] ?? 1);
+        for (const image of await images.all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate(element => element.decode());
+        }
+        await page.evaluate(() => window.scrollTo(0, 0));
         assert.ok(await images.evaluateAll(elements => elements.every(image => image.naturalWidth > 0 && image.clientWidth > 0)));
         const headingColor = await page.locator('main h1').evaluate(el => getComputedStyle(el).color);
         assert.equal(headingColor, 'rgb(105, 43, 178)');
         if (path === 'index.html') {
-          assert.match(await page.locator('figcaption').innerText(), /for all you carry/i);
+          assert.match(await page.locator('.role-line').innerText(), /Forward Deployed Engineering and Applied AI Engineering/);
+          assert.equal(await page.getByRole('link', { name: 'GitHub profile' }).count(), 1);
+          assert.equal(await page.getByRole('link', { name: 'LinkedIn profile' }).count(), 1);
+          assert.equal(await page.locator('header .resume-link').getAttribute('href'), '../resume.html');
+          assert.deepEqual(await page.locator('#work .feature-links').evaluateAll(groups =>
+            groups.map(group => [...group.querySelectorAll('a')].map(link => link.getAttribute('href')))),
+          Object.values(projectLinks));
+          assert.equal(await page.locator('footer a[href="group.html"]').count(), 1);
           assert.deepEqual(await page.locator('#work h3 a').evaluateAll(links =>
             links.map(link => link.getAttribute('href'))), ['eko.html', 'autoclarity.html']);
         }
@@ -35,6 +63,16 @@ async function review() {
         assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').evaluate(el => getComputedStyle(el).outlineStyle),'solid');
+        const nextLink = await page.locator(':focus').getAttribute('href');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await page.locator(':focus').getAttribute('href'), nextLink);
+        if (path === 'index.html') {
+          await page.keyboard.press('Enter');
+          assert.equal(new URL(page.url()).hash, '#work');
+          await page.keyboard.press('Tab');
+          assert.equal(await page.locator(':focus').getAttribute('href'), 'eko.html');
+        }
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         const violations = await page.evaluate(async () => (await axe.run()).violations.map(v => v.id));
         assert.deepEqual(violations, []);

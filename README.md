@@ -6,6 +6,12 @@ A VitePress research site exploring emerging AI careers, job descriptions, and r
 
 **Career portfolio:** [Jit Patel](https://jit380.github.io/is117005-portfolio-research/portfolio/) features [EKO](https://jit380.github.io/is117005-portfolio-research/portfolio/eko.html) and [AutoClarity](https://jit380.github.io/is117005-portfolio-research/portfolio/autoclarity.html). See the [Portfolio Plan](https://jit380.github.io/is117005-portfolio-research/plan.html) for decisions, evidence and peer retests.
 
+## Personal portfolio
+
+The static homepage and case studies live in `docs/public/portfolio/`. The [Plan](https://jit380.github.io/is117005-portfolio-research/plan.html) includes the presentation walkthrough, hosting comparison and peer-review record.
+
+To add the approved headshot, upload `jit-patel-portrait.webp` to `docs/public/portfolio/` and replace the image in the `portrait` figure in `index.html`. Update its intrinsic dimensions, use `alt="Jit Patel"`, and remove the placeholder caption. Use a photo cleared for public use.
+
 ## Research scope
 
 - AI engineering, forward deployed engineering (FDE), security, systems/IT, infrastructure, operations, evaluation, and governance.
