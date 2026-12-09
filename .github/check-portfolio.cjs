@@ -15,6 +15,7 @@ const projectLinks = {
     'autoclarity.html',
     'https://jit380.github.io/autoclarity-research/',
     'https://jit380.github.io/autoclarity-research/improve.html',
+    'autoclarity.html#collaboration',
   ],
 };
 const imageCounts = { 'index.html': 4, 'eko.html': 4, 'autoclarity.html': 2 };
@@ -26,8 +27,12 @@ async function review() {
   try {
     const page = await browser.newPage();
     await page.goto(new URL('../', base).href);
-    const nameColor = await page.locator('.VPHero .name').evaluate(el => getComputedStyle(el).getPropertyValue('--vp-home-hero-name-color').trim());
-    assert.ok(['#086b62', '#65dbbf'].includes(nameColor), nameColor);
+    if (new URL(base).pathname !== '/') {
+      const nameColor = await page.locator('.VPHero .name').evaluate(el => getComputedStyle(el).getPropertyValue('--vp-home-hero-name-color').trim());
+      assert.ok(['#086b62', '#65dbbf'].includes(nameColor), nameColor);
+    } else {
+      assert.match(await page.locator('main h1').innerText(), /Hi, I’m Jit Patel/);
+    }
     for (const width of [320, 375, 1280]) {
       await page.setViewportSize({width,height:850});
       for (const path of ['index.html', 'eko.html', 'autoclarity.html', 'contact.html', 'group.html', 'hero-guide.html']) {
@@ -55,6 +60,12 @@ async function review() {
           assert.equal(await page.locator('footer a[href="group.html"]').count(), 1);
           assert.deepEqual(await page.locator('#work h3 a').evaluateAll(links =>
             links.map(link => link.getAttribute('href'))), ['eko.html', 'autoclarity.html']);
+        }
+        if (path === 'autoclarity.html') {
+          const evidence = page.getByRole('region', { name: 'Team Collaboration & Development Evidence' });
+          assert.equal(await evidence.getByRole('link', { name: 'Contribution verification issue #8' }).count(), 1);
+          assert.equal(await evidence.getByRole('link', { name: 'Original feedback' }).count(), 1);
+          assert.equal(await evidence.getByRole('link', { name: 'Dashboard implementation commit' }).count(), 1);
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.keyboard.press('Tab');

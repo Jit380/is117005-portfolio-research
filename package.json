@@ -6,7 +6,10 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "build:vercel": "vitepress build docs --base / && node -e \"require('node:fs').cpSync('docs/.vitepress/dist/portfolio', 'docs/.vitepress/dist', { recursive: true })\""
   },
-  "devDependencies": { "vitepress": "1.6.4" }
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
 }

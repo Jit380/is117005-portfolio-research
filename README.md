@@ -39,4 +39,15 @@ Content lives in `docs/`; VitePress configuration and theme live in `docs/.vitep
 
 In repository Settings → Pages, select **GitHub Actions** as the build source. The included workflow builds and deploys pushes to `main`. The configured base path is `/is117005-portfolio-research/`.
 
+## Vercel professional portfolio
+
+Import this repository into a personal Vercel Hobby project using the repository owner's GitHub connection. Use the repository root and `main` for production. The checked-in Vercel configuration builds the static portfolio at `/` and keeps résumé, research and Plan pages available. The GitHub Pages workflow uses the existing `/is117005-portfolio-research/` base.
+
+```sh
+npm ci
+npm run build:vercel
+```
+
+Serve `docs/.vitepress/dist` from the web root to preview this build. An owned custom domain can be attached under the Vercel project's Domains settings later.
+
 Research snapshot: November 5, 2026. A posting is evidence of an individual vacancy, not evidence of title-wide growth. See the site's Sources page for methodology.
