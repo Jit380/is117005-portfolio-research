@@ -14,10 +14,11 @@
     <a class="resume-link" href="../resume.html">Résumé</a>
   </nav>
 </header><main id="main" tabindex="-1"><div class="intro"><div><p class="kicker">EKO · For all you carry</p><h1>A size selector needs an honest answer.</h1><p class="lead">EKO is about the quiet strength people carry. I chose the student audience and story-first positioning, then used competitor research to decide what the storefront could tell shoppers about fit.</p><div class="links"><a href="https://jit380.github.io/is117-brand-studio/">Try EKO</a>
+<a href="https://github.com/Jit380/is117-brand-studio/issues?q=is%3Aissue" target="_blank" rel="noopener" aria-label="Collaboration (opens in a new tab)">Collaboration</a>
 <a href="https://github.com/Jit380/is117-brand-studio">Storefront code</a>
 <a href="https://jit380.github.io/white-shirt-research/">EKO research</a>
 <a href="https://github.com/Jit380/is117-brand-studio/pull/6">Checkout implementation</a>
-<a href="#development-evidence">Development &amp; peer review</a></div></div><figure class="project-plate">
+<a href="https://jit380.github.io/white-shirt-research/improve.html">Published verification</a></div></div><figure class="project-plate">
   <img class="plate-art" src="eko-lotus.webp" width="840" height="560" alt="EKO’s white lotus floating among lily pads on dark water">
   <figcaption><img class="eko-mark" src="eko-wordmark.svg" width="220" height="75" alt="EKO"><span>For all you carry</span></figcaption>
 </figure></div>
@@ -31,19 +32,7 @@
   <figcaption><span>Published checkout walkthrough</span></figcaption>
 </figure>
 </section>
-<section id="development-evidence" aria-labelledby="development-evidence-title" tabindex="-1">
-  <h2 id="development-evidence-title">Development &amp; Peer Review Evidence</h2>
-  <p>I checked competitors’ sizing guidance against their published pages and used AI to help build and test the demo checkout. Mayumi Zurita verified that two medium shirts totaled $40 and that receipts survived refresh in both layouts. Her mobile walkthrough also identified friction reaching the size controls and choosing a size.</p>
-  <p>I tracked her feedback in GitHub issues, added a direct shopping link and sticky mobile navigation, clarified demo sizing, and shortened the displayed receipt reference. Browser tests checked keyboard access, four screen widths, and receipt persistence. The follow-up issues remain open for independent retesting.</p>
-  <div class="links">
-    <a href="https://github.com/Jit380/is117-brand-studio/issues?q=is%3Aissue"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 5v3m0 3h.01"/></svg> All issues (open and closed)</a>
-    <a href="https://github.com/Jit380/is117-brand-studio/issues/9"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 5v3m0 3h.01"/></svg> Checkout feedback · #9</a>
-    <a href="https://github.com/Jit380/is117-brand-studio/issues/10"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 5v3m0 3h.01"/></svg> Mobile usability feedback · #10</a>
-    <a href="https://github.com/Jit380/is117-brand-studio/issues/11"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 5v3m0 3h.01"/></svg> Final peer retest · #11</a>
-    <a href="https://github.com/Jit380/is117-brand-studio/pulls?q=is%3Apr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="4" cy="3" r="1.5"/><circle cx="4" cy="13" r="1.5"/><circle cx="12" cy="13" r="1.5"/><path d="M4 4.5v7m8 0V7a3 3 0 0 0-3-3H8m2-2L8 4l2 2"/></svg> Pull requests</a>
-    <a href="https://jit380.github.io/white-shirt-research/improve.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2.5h5l3 3v8H4zm5 0v3h3M6 8h4m-4 2.5h4"/></svg> Research &amp; improvement record</a>
-  </div>
-</section>
+<section><h2>What the peer walkthrough found</h2><p>Open the demo on a narrow screen, follow the story to the shirt, then try adding it before and after choosing a size. The <a href="https://github.com/Jit380/is117-brand-studio/pull/4">storefront PR</a> records seven server tests and twenty browser tests passing for that revision. In a <a href="https://github.com/Jit380/is117-brand-studio/issues/10">live walkthrough with phone emulation</a>, Mayumi Zurita understood that the purchase was a demo and garment measurements were unavailable. She could use the size controls by keyboard and wanted clearer next steps for judging fit. Her <a href="https://github.com/Jit380/is117-brand-studio/issues/9">checkout walkthrough</a> also recorded a $40 total and receipt persistence in both layouts. Follow-up on the sizing feedback remains open.</p></section>
 <section><h2>Why I chose this for an FDE interview</h2><p>A request for a size chart sounds like a feature specification. Looking at the underlying shopper question exposed a missing input: actual measurements. The change was small enough to test, and the open walkthrough gives the next reviewer a concrete question to answer.</p></section>
 <div class="links"><a href="https://github.com/Jit380/white-shirt-research">Research repository</a>
 <a href="https://github.com/Jit380/white-shirt-research/issues/1">Research question</a>
