@@ -49,11 +49,18 @@ async function review() {
         assert.ok(await images.evaluateAll(elements => elements.every(image => image.naturalWidth > 0 && image.clientWidth > 0)));
         const headingColor = await page.locator('main h1').evaluate(el => getComputedStyle(el).color);
         assert.equal(headingColor, 'rgb(105, 43, 178)');
+        assert.equal(await page.locator('header .resume-link').count(), 0);
+        assert.equal(await page.locator('header').getByRole('link', { name: 'GitHub profile' }).count(), 1);
+        assert.equal(await page.locator('header').getByRole('link', { name: 'LinkedIn profile' }).count(), 1);
+        assert.equal(await page.locator('footer').getByRole('link', { name: 'Back to top' }).getAttribute('href'), '#top');
         if (path === 'index.html') {
           assert.match(await page.locator('.role-line').innerText(), /Forward Deployed Engineering and Applied AI Engineering/);
-          assert.equal(await page.getByRole('link', { name: 'GitHub profile' }).count(), 1);
-          assert.equal(await page.getByRole('link', { name: 'LinkedIn profile' }).count(), 1);
-          assert.equal(await page.locator('header .resume-link').getAttribute('href'), '../resume.html');
+          const contact = page.getByRole('region', { name: 'Get in touch with me.' });
+          assert.equal(await contact.getByRole('link', { name: 'Request my résumé' }).getAttribute('href'),
+            'https://github.com/Jit380/is117005-portfolio-research/issues/new?template=resume.md');
+          assert.match(await contact.locator('#contact-privacy').innerText(), /public and require sign-in/);
+          assert.equal(await contact.locator(':scope > h2').evaluate(heading =>
+            heading.getBoundingClientRect().right > heading.nextElementSibling.getBoundingClientRect().left), width <= 760);
           assert.deepEqual(await page.locator('#work .feature-links').evaluateAll(groups =>
             groups.map(group => [...group.querySelectorAll('a')].map(link => link.getAttribute('href')))),
           Object.values(projectLinks));
