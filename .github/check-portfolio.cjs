@@ -28,7 +28,7 @@ async function review() {
       const nameColor = await page.locator('.VPHero .name').evaluate(el => getComputedStyle(el).getPropertyValue('--vp-home-hero-name-color').trim());
       assert.ok(['#086b62', '#65dbbf'].includes(nameColor), nameColor);
     } else {
-      assert.match(await page.locator('main h1').innerText(), /Hi, I’m Jit Patel/);
+      assert.equal(await page.locator('main h1').innerText(), 'Jit Patel');
     }
     for (const width of [320, 375, 1280]) {
       await page.setViewportSize({width,height:850});

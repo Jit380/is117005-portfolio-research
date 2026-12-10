@@ -61,6 +61,8 @@ header .profile-icon { justify-content: center; width: 44px; padding: 0; }
 
 .home-intro { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); }
 .role-line { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 700; }
+/* Preserve the lotus image alignment after removing its caption strip. */
+.home-intro .portrait { margin-block-end: 3.5625rem; }
 .portrait .plate-art { aspect-ratio: 5 / 4; }
 #work, #about { scroll-margin-top: 1rem; }
 .feature {
