@@ -1,4 +1,6 @@
-# IS 117005 · AI Career Research Portfolio
+# Jit Patel — IS117 Professional Portfolio
+
+**Live portfolio:** [https://jit-patel-portfolio.vercel.app/](https://jit-patel-portfolio.vercel.app/)
 
 A VitePress research site exploring emerging AI careers, job descriptions, and real opportunities across New York and New Jersey.
 
