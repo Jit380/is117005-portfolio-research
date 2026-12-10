@@ -327,8 +327,18 @@ header .profile-icon { justify-content: center; width: 44px; padding: 0; }
 .personal-section p:first-of-type { margin-top: 0; }
 .personal-section {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
+  align-items: start;
   gap: 1.5rem clamp(1.5rem, 5vw, 4.5rem);
+}
+.about-photo {
+  width: min(100%, 23rem);
+  border: 1px solid var(--rule);
+}
+.about-photo img { aspect-ratio: auto; }
+@media (min-width: 761px) {
+  .about-photo { grid-row: 1 / span 2; grid-column: 2; }
+  .coaching-story { grid-column: 1; }
 }
 .coaching-story {
   padding: clamp(1.25rem, 3vw, 2rem);

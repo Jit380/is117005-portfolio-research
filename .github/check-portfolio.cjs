@@ -15,7 +15,7 @@ const projectLinks = {
     'autoclarity.html#collaboration',
   ],
 };
-const imageCounts = { 'index.html': 3, 'eko.html': 3, 'autoclarity.html': 2 };
+const imageCounts = { 'index.html': 4, 'eko.html': 3, 'autoclarity.html': 2 };
 async function review() {
   const browser = await chromium.launch({
     headless: true,
@@ -56,6 +56,7 @@ async function review() {
             sections.map(section => section.id)), ['work', 'skills', 'about', 'contact']);
           assert.equal(await page.getByRole('region', { name: 'Skills & Tools' }).getByRole('listitem').count(), 10);
           assert.equal(await page.locator('.home-intro img').getAttribute('src'), 'eko-lotus.webp');
+          assert.equal(await page.locator('#about img').getAttribute('src'), 'jit-patel-portrait.webp');
           assert.equal(await page.locator('#work .showcase-reverse img').getAttribute('src'), 'autoclarity-vehicle.webp');
           const contact = page.getByRole('region', { name: 'Get in touch with me.' });
           assert.equal(await contact.getByRole('link', { name: 'Request my résumé' }).getAttribute('href'),
