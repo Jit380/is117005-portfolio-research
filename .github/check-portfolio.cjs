@@ -11,8 +11,8 @@ const projectLinks = {
   autoclarity: [
     'https://jit380.github.io/autoclarity/',
     'https://github.com/Jit380/autoclarity',
+    'https://github.com/Jit380/autoclarity-research/issues/?q=is%3Aissue',
     'autoclarity.html',
-    'autoclarity.html#collaboration',
   ],
 };
 const imageCounts = { 'index.html': 4, 'eko.html': 3, 'autoclarity.html': 2 };
@@ -67,6 +67,7 @@ async function review() {
           assert.deepEqual(await page.locator('#work .project-actions').evaluateAll(groups =>
             groups.map(group => [...group.querySelectorAll('a')].map(link => link.getAttribute('href')))),
           Object.values(projectLinks));
+          assert.equal(await page.getByRole('link', { name: 'AutoClarity Collaboration (opens in a new tab)' }).getAttribute('target'), '_blank');
           assert.equal(await page.locator('footer a[href="group.html"]').count(), 1);
           assert.deepEqual(await page.locator('#work h3 a').evaluateAll(links =>
             links.map(link => link.getAttribute('href'))), ['eko.html', 'autoclarity.html']);
