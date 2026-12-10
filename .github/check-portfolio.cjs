@@ -6,11 +6,13 @@ const projectLinks = {
     'https://jit380.github.io/is117-brand-studio/',
     'https://github.com/Jit380/is117-brand-studio',
     'eko.html',
+    'https://github.com/Jit380/is117-brand-studio/issues?q=is%3Aissue',
   ],
   autoclarity: [
     'https://jit380.github.io/autoclarity/',
     'https://github.com/Jit380/autoclarity',
     'autoclarity.html',
+    'autoclarity.html#collaboration',
   ],
 };
 const imageCounts = { 'index.html': 3, 'eko.html': 3, 'autoclarity.html': 2 };
@@ -49,8 +51,12 @@ async function review() {
         assert.equal(await page.locator('header').getByRole('link', { name: 'LinkedIn profile' }).count(), 1);
         assert.equal(await page.locator('footer').getByRole('link', { name: 'Back to top' }).getAttribute('href'), '#top');
         if (path === 'index.html') {
-          assert.match(await page.locator('.hero-copy').innerText(), /Forward Deployed Engineering and Applied AI Engineering/);
-          assert.equal(await page.getByRole('region', { name: 'Technical skills' }).getByRole('link').count(), 4);
+          assert.match(await page.locator('.home-intro').innerText(), /Forward Deployed Engineering and Applied AI Engineering/);
+          assert.deepEqual(await page.locator('main > section').evaluateAll(sections =>
+            sections.map(section => section.id)), ['work', 'skills', 'about', 'contact']);
+          assert.equal(await page.getByRole('region', { name: 'Skills & Tools' }).getByRole('listitem').count(), 10);
+          assert.equal(await page.locator('.home-intro img').getAttribute('src'), 'eko-lotus.webp');
+          assert.equal(await page.locator('#work .showcase-reverse img').getAttribute('src'), 'autoclarity-vehicle.webp');
           const contact = page.getByRole('region', { name: 'Get in touch with me.' });
           assert.equal(await contact.getByRole('link', { name: 'Request my résumé' }).getAttribute('href'),
             'https://github.com/Jit380/is117005-portfolio-research/issues/new?template=resume.md');
