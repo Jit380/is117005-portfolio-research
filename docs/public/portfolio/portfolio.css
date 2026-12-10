@@ -382,3 +382,26 @@ header .profile-icon { justify-content: center; width: 44px; padding: 0; }
   .showcase, .showcase-reverse, .case-opening { grid-template-columns: 1fr; }
   .showcase-reverse .project-capture { grid-row: 1; }
 }
+
+#collaboration .evidence-list dt {
+  color: var(--accent);
+  font-size: .78rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#collaboration .evidence-list dd p { margin: 0 0 .45rem; }
+#collaboration .collaboration-links {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+}
+#collaboration .collaboration-more { margin-top: .6rem; }
+#collaboration .collaboration-more summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+#collaboration .collaboration-more .collaboration-links { margin-top: .35rem; }
+@media (min-width: 761px) {
+  #collaboration .evidence-list > div {
+    grid-template-columns: minmax(0, .32fr) minmax(0, 1fr);
+  }
+}
