@@ -10,8 +10,8 @@ const projectLinks = {
   ],
   autoclarity: [
     'https://jit380.github.io/autoclarity/',
+    'https://github.com/Jit380/autoclarity-research/issues?q=is%3Aissue',
     'https://github.com/Jit380/autoclarity',
-    'https://github.com/Jit380/autoclarity-research/issues/?q=is%3Aissue',
     'autoclarity.html',
   ],
 };
